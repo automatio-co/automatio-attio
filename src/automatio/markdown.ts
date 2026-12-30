@@ -5,6 +5,8 @@ export type Block = {kind: "heading" | "item" | "text"; pieces: Piece[]}
 
 const INLINE =
     /\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)|(https?:\/\/[^\s<>()\]]+[^\s<>()\].,;:!?])/g
+/** A line of bold words only, with or without a source in brackets behind it, is a heading too. */
+const BOLD_LINE = /^(\*\*[^*]{1,100}\*\*:?(?:\s*\(.*\))?)$/
 const plain = (text: string) => text.replace(/\*\*|__|`/g, "")
 
 export function pieces(line: string): Piece[] {
@@ -28,7 +30,7 @@ export function blocks(markdown: string): Block[] {
     let open = false
     for (const raw of markdown.split(/\r?\n/)) {
         const line = raw.trim()
-        const heading = /^#{1,6}\s+(.+?)\s*#*$/.exec(line)
+        const heading = /^#{1,6}\s+(.+?)\s*#*$/.exec(line) ?? BOLD_LINE.exec(line)
         const item = /^(?:[-*+]|(\d{1,3})[.)])\s+(.+)$/.exec(line)
         if (!line || /^(-{3,}|\*{3,}|_{3,}|```.*)$/.test(line)) {
             open = false

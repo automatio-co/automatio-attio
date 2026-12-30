@@ -2,6 +2,10 @@
 
 Ask an AI agent beside a company, a person or a deal in Attio. It opens real web pages, answers with links to its sources, and you keep the answer as a note on the record.
 
+[![The answer beside a company in Attio](docs/answer.png)](https://automatio-co.github.io/automatio-attio/)
+
+[Watch the walkthrough](https://automatio-co.github.io/automatio-attio/)
+
 ## Overview
 
 - **Ask beside a record**: choose "Ask Automatio" in the actions of a record. The question starts with the company's name and domain, and you can write anything else.

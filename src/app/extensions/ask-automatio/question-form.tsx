@@ -1,4 +1,4 @@
-import {Forms, showToast, Typography, useForm, useQuery} from "attio/client"
+import {Banner, Forms, Typography, useForm, useQuery} from "attio/client"
 import {useState} from "react"
 import ask from "../../../automatio/ask.server"
 import type {RecordRef} from "../../../automatio/question"
@@ -37,6 +37,7 @@ function FromDeal(props: Props) {
 
 function Question({record, before, onAsked, starter}: Props & {starter: string}) {
     const [intent] = useState(() => Math.random().toString(36).slice(2))
+    const [trouble, setTrouble] = useState("")
     const {Form, TextArea, SubmitButton} = useForm(
         {question: Forms.string().maxLength(MAX_QUESTION)},
         {question: before || starter}
@@ -44,11 +45,13 @@ function Question({record, before, onAsked, starter}: Props & {starter: string})
     return (
         <Form
             onSubmit={async ({question}) => {
+                setTrouble("")
                 const asked = await ask(record, question, intent)
                 if (asked.ok) onAsked()
-                else await showToast({variant: "error", title: "Not asked", text: asked.message})
+                else setTrouble(asked.message)
             }}
         >
+            {trouble && <Banner variant="warning">{trouble}</Banner>}
             <TextArea
                 name="question"
                 label="What should the agent find out?"

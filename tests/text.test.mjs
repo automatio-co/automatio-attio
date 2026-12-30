@@ -19,6 +19,20 @@ test("headings, lists and paragraphs become blocks", () => {
     )
 })
 
+test("a line of bold words only is a heading, a sentence that starts bold is not", () => {
+    const found = blocks(
+        "**Offices** ([page](https://a.example/x))\nIn Rome.\n\n**Rome** is the main office."
+    )
+    assert.deepEqual(
+        found.map(({kind, pieces: all}) => [kind, all.map((piece) => piece.text).join("")]),
+        [
+            ["heading", "Offices (page)"],
+            ["text", "In Rome."],
+            ["text", "Rome is the main office."],
+        ]
+    )
+})
+
 test("links keep their address, also with brackets in it", () => {
     assert.deepEqual(pieces("See [the **page**](https://a.example/x_(y)) and https://b.example."), [
         {text: "See "},
