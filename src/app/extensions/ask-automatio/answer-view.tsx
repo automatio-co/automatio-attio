@@ -14,10 +14,12 @@ interface Props {
 
 export function AnswerView({record, answer, onCleared, onSaved}: Props) {
     const [busy, setBusy] = useState(false)
+    const [saving, setSaving] = useState(false)
     const lines = useMemo(() => numbered(blocks(answer.answer)), [answer.answer])
 
     const save = async () => {
         setBusy(true)
+        setSaving(true)
         try {
             const saved = await saveNote(record)
             if (saved.ok) {
@@ -29,6 +31,7 @@ export function AnswerView({record, answer, onCleared, onSaved}: Props) {
         } catch {
             await showToast({variant: "error", title: "Not saved", text: "Please try again."})
         }
+        setSaving(false)
         setBusy(false)
     }
 
@@ -56,7 +59,7 @@ export function AnswerView({record, answer, onCleared, onSaved}: Props) {
                 </Typography.Caption>
             </Stack>
             <Button label="Ask something else" onClick={clear} disabled={busy} />
-            <Button label="Save as note" onClick={save} disabled={busy} />
+            <Button label={saving ? "Saving..." : "Save as note"} onClick={save} disabled={busy} />
         </>
     )
 }
