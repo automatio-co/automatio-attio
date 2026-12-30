@@ -1,0 +1,8 @@
+query GetDealCompany($recordId: String!) {
+  deal(id: $recordId) {
+    associated_company {
+      name
+      domains
+    }
+  }
+}

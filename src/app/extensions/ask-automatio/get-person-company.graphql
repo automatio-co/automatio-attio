@@ -1,0 +1,8 @@
+query GetPersonCompany($recordId: String!) {
+  person(id: $recordId) {
+    company {
+      name
+      domains
+    }
+  }
+}
