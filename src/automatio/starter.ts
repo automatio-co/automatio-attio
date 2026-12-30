@@ -6,5 +6,5 @@ export function starterFor(company?: {name?: string | null; domains?: string[]} 
     const name = company?.name?.trim() || domain
     if (!name) return ""
     const about = domain && domain !== name ? `${name} (${domain})` : name
-    return `What does ${about} sell and to whom, where are its offices, and what is new there in the last 12 months?`
+    return `What does ${about} sell and to whom, and where are its offices?`
 }

@@ -35,7 +35,7 @@ export default function AskDialog({object, recordId, hideDialog}: Props) {
         void next()
         return () => {
             open = false
-            clearTimeout(timer)
+            if (timer) clearTimeout(timer)
         }
     }, [object, recordId, asked])
 

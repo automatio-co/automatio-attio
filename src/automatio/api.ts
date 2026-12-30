@@ -71,7 +71,7 @@ export const getTask = (key: string, id: string) => call(key, `/agent/${encodeUR
 export function goalFor(question: string): string {
     return [
         "Research the question below and answer it for a person who works with customers in a CRM.",
-        "Start with the answer in one or two sentences, then the details, then a list of the sources.",
+        "The first paragraph is the short answer, without a label. Then come the details and at the end a list of the sources. Stay under 300 words unless the question asks for more.",
         "Use only public web pages. Do not sign in anywhere, do not fill in or send forms, do not send messages and do not change anything.",
         "Give the address of the page behind each fact as a Markdown link. Say plainly what you could not find or confirm.",
         "Use short paragraphs, headings and lists, and no tables. Write in the language of the question.",

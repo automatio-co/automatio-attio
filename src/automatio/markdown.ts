@@ -1,21 +1,20 @@
 /** Turns the agent's Markdown into blocks the dialog can draw, and into a note. */
 
-export type Piece = {text: string; href?: string; strong?: boolean}
+export type Piece = {text: string; href?: string}
 export type Block = {kind: "heading" | "item" | "text"; pieces: Piece[]}
 
 const INLINE =
-    /\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)|\*\*([^*\n]+)\*\*|(https?:\/\/[^\s<>()\]]+[^\s<>()\].,;:!?])/g
+    /\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)|(https?:\/\/[^\s<>()\]]+[^\s<>()\].,;:!?])/g
 const plain = (text: string) => text.replace(/\*\*|__|`/g, "")
 
 export function pieces(line: string): Piece[] {
     const found: Piece[] = []
     let from = 0
     for (const match of line.matchAll(INLINE)) {
-        const [all, label, href, strong, bare] = match
+        const [all, label, href, bare] = match
         const before = plain(line.slice(from, match.index))
         if (before) found.push({text: before})
         if (href) found.push({text: plain(label), href})
-        else if (strong) found.push({text: strong, strong: true})
         else found.push({text: bare, href: bare})
         from = match.index + all.length
     }

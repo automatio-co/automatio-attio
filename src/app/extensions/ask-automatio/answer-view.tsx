@@ -77,6 +77,5 @@ function Line({block}: {block: Block}) {
 
 function Words({piece}: {piece: Piece}) {
     if (piece.href) return <Link href={piece.href}>{piece.text}</Link>
-    if (piece.strong) return <Typography.Body variant="strong">{piece.text}</Typography.Body>
     return <>{piece.text}</>
 }
